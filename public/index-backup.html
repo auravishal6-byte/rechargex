@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a1020">
+<title>Rechargex — Recharge beautifully</title>
+<style>
+:root{color-scheme:dark;--fg:#f5f7ff;--muted:#aab6d0;--line:#ffffff26}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--fg);font-family:Inter,system-ui,sans-serif;background:radial-gradient(ellipse at 12% 8%,#6254d966,transparent 36%),radial-gradient(ellipse at 90% 22%,#087f9a55,transparent 34%),#080d1b}
+.wrap{width:min(1100px,calc(100% - 32px));margin:auto}
+.glass{background:linear-gradient(135deg,#ffffff1c,#ffffff08);border:1px solid var(--line);box-shadow:0 22px 70px #0007,inset 0 1px #ffffff22;backdrop-filter:blur(26px) saturate(155%);-webkit-backdrop-filter:blur(26px) saturate(155%)}
+header{position:sticky;top:10px;z-index:5;margin:12px auto 0;padding:12px 16px;border-radius:22px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:850}.logo{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(140deg,#b9afff,#6de6eb);color:#15182e;font-size:23px}
+nav{display:flex;gap:22px}nav a{color:var(--muted);text-decoration:none;font-size:13px}.pill{border:1px solid #75e7d544;background:#75e7d51a;color:#c9fff2;padding:8px 12px;border-radius:30px;font-size:12px}
+.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:34px;padding:70px 0 45px}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;padding:8px 12px;border:1px solid #aaa0ff55;border-radius:30px;background:#8c80ff18;color:#d5d0ff;font-size:12px}
+.dot{width:7px;height:7px;border-radius:50%;background:#7ff0c8;box-shadow:0 0 12px #7ff0c8}
+h1{font-size:clamp(42px,6vw,68px);line-height:1.02;letter-spacing:-3px;margin:20px 0 15px}
+.shine{background:linear-gradient(100deg,#fff,#bdb5ff 55%,#80e8ec);color:transparent;background-clip:text;-webkit-background-clip:text}
+.lead{color:var(--muted);font-size:16px;line-height:1.75;max-width:490px}
+.proofs{display:flex;flex-wrap:wrap;gap:16px;margin-top:23px;color:#d5dff0;font-size:12px}.proofs span:before{content:"✦";color:#8fe9d3;margin-right:7px}
+.recharge{padding:23px;border-radius:29px;max-width:440px;justify-self:end;width:100%;position:relative;overflow:hidden}
+.cardhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:21px}.muted{color:var(--muted);font-size:12px}
+.status{font-size:11px;color:#9af2d5;border:1px solid #7ceac444;background:#7ceac41a;border-radius:20px;padding:6px 9px}
+label{display:block;color:#c8d1e5;font-size:12px;margin:0 0 8px 2px}
+.number{display:flex;align-items:center;gap:10px;padding:0 14px;border:1px solid #ffffff2a;border-radius:14px;background:#060c1b77;margin-bottom:17px}
+.number b{color:#c3cde2}.number input{width:100%;min-width:0;padding:15px 0;background:transparent;border:0;outline:0;color:white;font-size:17px;letter-spacing:1px}
+.number input::placeholder{color:#78849e}
+.operators{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.operator{background:#ffffff09;border:1px solid #ffffff22;color:#e8edff;border-radius:14px;padding:10px 4px;font-size:11px;cursor:pointer}
+.operator i{display:grid;place-items:center;width:31px;height:31px;margin:0 auto 7px;border-radius:11px;background:#ffffff19;font-style:normal;font-weight:800}
+.operator.active,.operator:hover{border-color:#aaa0ff;background:#a49aff25}
+.primary{width:100%;border:0;border-radius:14px;margin-top:17px;padding:15px;color:#11162d;font-weight:800;background:linear-gradient(105deg,#bdb5ff,#76e6eb);box-shadow:0 9px 28px #817cff44;cursor:pointer}
+.primary:disabled{opacity:.45;cursor:not-allowed}.center{text-align:center;margin-top:11px}
+section{padding:35px 0}.heading{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:18px}
+.heading h2{font-size:clamp(25px,3vw,34px);letter-spacing:-1px;margin:0 0 6px}.heading p{margin:0;color:var(--muted);font-size:13px}
+.plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.plan{padding:20px;border-radius:21px;transition:.2s}.plan:hover{transform:translateY(-4px);border-color:#b4aaff77}
+.tag{display:inline-block;border-radius:30px;padding:6px 9px;background:#6ce2c51b;border:1px solid #6ce2c544;color:#a5f4dc;font-size:10px;text-transform:uppercase;letter-spacing:.8px}
+.price{font-size:34px;font-weight:850;letter-spacing:-1px;margin:15px 0 4px}.plan p{margin:0;color:var(--muted);font-size:12px}
+.details{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);margin-top:18px;padding-top:14px;font-size:11px}
+.details span{display:block;color:var(--muted);font-size:10px;margin-bottom:5px}
+.choose{width:100%;margin-top:17px;border:1px solid var(--line);border-radius:12px;background:#ffffff0d;color:#f3f4ff;padding:11px;font-weight:700;cursor:pointer}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.feature{padding:20px;border-radius:20px}
+.feature-icon{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:#9e94ff25;margin-bottom:13px;font-size:18px}
+.feature h3{margin:0 0 7px;font-size:15px}.feature p{margin:0;color:var(--muted);font-size:12px;line-height:1.65}
+.foot{margin:35px 0 20px;padding:20px;border-radius:20px;display:flex;justify-content:space-between;gap:14px;color:var(--muted);font-size:11px}
+.backdrop{display:none;position:fixed;inset:0;z-index:20;align-items:center;justify-content:center;padding:18px;background:#020615b8;backdrop-filter:blur(12px)}
+.backdrop.show{display:flex}.modal{width:min(430px,100%);padding:23px;border-radius:25px}.modal-head{display:flex;justify-content:space-between;align-items:center}
+.modal h3{margin:0;font-size:21px}.close{width:34px;height:34px;border:1px solid var(--line);border-radius:11px;background:#ffffff12;color:white;font-size:19px;cursor:pointer}
+.summary{padding:13px;margin:16px 0;border:1px solid var(--line);border-radius:14px;background:#050b1c66}
+.summary div{display:flex;justify-content:space-between;padding:8px 0;font-size:13px}.summary span,.modal p{color:var(--muted)}
+.modal p{font-size:12px;line-height:1.6}.warning{padding:10px;border-radius:12px;border:1px solid #ffc16b44;background:#ffc16b12;color:#ffe0b3!important}
+@media(max-width:760px){nav{display:none}.hero{grid-template-columns:1fr;padding-top:42px}.recharge{justify-self:stretch;max-width:none}.plan-grid,.features{grid-template-columns:1fr}.foot{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style></head>
+<body><div class="wrap">
+<header class="glass"><div class="brand"><span class="logo">ϟ</span>Rechargex</div><nav><a href="#recharge">Recharge</a><a href="#plans">Plans</a><a href="#features">Features</a></nav><span class="pill">✧ Recharge made simple</span></header>
+<main>
+<section class="hero" id="recharge"><div><span class="eyebrow"><i class="dot"></i> A fresh recharge experience</span>
+<h1>Recharge,<br><span class="shine">beautifully.</span></h1>
+<p class="lead">A modern, easy-to-use mobile recharge experience. Choose your operator, explore plans and review your selection — all wrapped in a smooth liquid-glass interface.</p>
+<div class="proofs"><span>Responsive design</span><span>Simple plan browsing</span><span>Clean experience</span></div></div>
+<div class="recharge glass"><div class="cardhead"><div><strong>Start a recharge</strong><div class="muted" style="margin-top:4px">Enter your mobile number</div></div><span class="status">● Ready</span></div>
+<label for="mobile">Mobile number</label><div class="number"><b>+91</b><input id="mobile" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number"></div>
+<label>Select operator</label><div class="operators"><button class="operator active" data-op="Airtel"><i>A</i>Airtel</button><button class="operator" data-op="Jio"><i>J</i>Jio</button><button class="operator" data-op="Vi"><i>Vi</i>Vi</button><button class="operator" data-op="BSNL"><i>B</i>BSNL</button></div>
+<button class="primary" id="browse" disabled>Explore recharge plans →</button><div class="muted center">No account needed to explore</div></div></section>
+<section id="plans"><div class="heading"><div><h2>Popular plans</h2><p id="caption">Explore sample plans for Airtel</p></div><span class="muted">Sample plans · Demo</span></div>
+<div class="plan-grid">
+<article class="plan glass"><span class="tag">Popular</span><div class="price">₹299</div><p>Everyday connectivity</p><div class="details"><div><span>Validity</span>28 days</div><div><span>Data</span>1.5 GB/day</div><div><span>Calls</span>Unlimited*</div></div><button class="choose" data-price="299" data-name="Everyday connectivity">Review plan →</button></article>
+<article class="plan glass"><span class="tag">Value pick</span><div class="price">₹719</div><p>More days, more data</p><div class="details"><div><span>Validity</span>84 days</div><div><span>Data</span>2 GB/day</div><div><span>Calls</span>Unlimited*</div></div><button class="choose" data-price="719" data-name="More days, more data">Review plan →</button></article>
+<article class="plan glass"><span class="tag">Annual</span><div class="price">₹2,999</div><p>Long validity pack</p><div class="details"><div><span>Validity</span>365 days</div><div><span>Data</span>2.5 GB/day</div><div><span>Calls</span>Unlimited*</div></div><button class="choose" data-price="2999" data-name="Long validity pack">Review plan →</button></article></div>
+<p class="muted" style="line-height:1.6;margin:14px 2px 0">*Plan details are illustrative sample content. Actual operator plans and benefits must be verified before any real recharge.</p></section>
+<section id="features"><div class="heading"><div><h2>Designed to feel effortless</h2><p>One consistent liquid-glass style across the website.</p></div></div>
+<div class="features"><article class="feature glass"><div class="feature-icon">✧</div><h3>Liquid glass UI</h3><p>Translucent panels, layered blur, soft light and subtle gradients throughout the experience.</p></article>
+<article class="feature glass"><div class="feature-icon">⌁</div><h3>Made for every screen</h3><p>Responsive layouts and comfortable touch controls for mobile, tablet and desktop.</p></article>
+<article class="feature glass"><div class="feature-icon">◇</div><h3>Simple plan review</h3><p>Review the number, operator and selected sample plan before a real payment integration is added.</p></article></div></section>
+</main><footer class="foot glass"><div><strong>ϟ Rechargex</strong><div style="margin-top:5px">A modern mobile recharge interface.</div></div><div>Demo website · No real payment or telecom recharge is processed.</div></footer></div>
+<div class="backdrop" id="modal"><section class="modal glass" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-head"><h3 id="modal-title">Review your plan</h3><button class="close" id="close" aria-label="Close">×</button></div>
+<p>Check your details below. This demo does not submit a recharge or collect payment details.</p><div class="summary"><div><span>Mobile</span><strong id="r-mobile">—</strong></div><div><span>Operator</span><strong id="r-op">Airtel</strong></div><div><span>Plan</span><strong id="r-plan">—</strong></div><div><span>Amount</span><strong id="r-price">—</strong></div></div>
+<p class="warning">Demo only: real payments and mobile recharges are not connected yet. A verified payment gateway and authorised recharge API are required before launch.</p><button class="primary" id="done">Got it</button></section></div>
+<script>
+const mobile=document.getElementById('mobile'),browse=document.getElementById('browse'),modal=document.getElementById('modal');let operator='Airtel';
+mobile.addEventListener('input',()=>{mobile.value=mobile.value.replace(/\D/g,'').slice(0,10);browse.disabled=mobile.value.length!==10;});
+document.querySelectorAll('.operator').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.operator').forEach(x=>x.classList.remove('active'));b.classList.add('active');operator=b.dataset.op;document.getElementById('caption').textContent='Explore sample plans for '+operator;}));
+browse.addEventListener('click',()=>document.getElementById('plans').scrollIntoView({behavior:'smooth'}));
+document.querySelectorAll('.choose').forEach(b=>b.addEventListener('click',()=>{if(mobile.value.length!==10){mobile.focus();document.getElementById('recharge').scrollIntoView({behavior:'smooth'});return;}document.getElementById('r-mobile').textContent='+91 '+mobile.value;document.getElementById('r-op').textContent=operator;document.getElementById('r-plan').textContent=b.dataset.name;document.getElementById('r-price').textContent='₹'+Number(b.dataset.price).toLocaleString('en-IN');modal.classList.add('show');}));
+function closeModal(){modal.classList.remove('show')}document.getElementById('close').addEventListener('click',closeModal);document.getElementById('done').addEventListener('click',closeModal);modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+</script></body></html>
